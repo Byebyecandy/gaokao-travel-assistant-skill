@@ -1,0 +1,9 @@
+services:
+  gaokao-travel-assistant:
+    build:
+      context: ..
+      dockerfile: app/Dockerfile
+    ports:
+      - "5188:5188"
+    environment:
+      - PORT=5188

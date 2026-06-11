@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>高考后去哪玩助手</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel control-panel">
+        <div class="brand">
+          <span class="brand-mark">考</span>
+          <div>
+            <h1>高考后去哪玩助手</h1>
+            <p>把全球毕业旅行调研转成路线、活动、安全和预算方案。</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>问题</span>
+          <textarea id="message" rows="6">我在上海，高考刚结束，想和三个同学玩 3 天，预算 2500 元以内，想拍照、吃东西、最好不要太累。</textarea>
+        </label>
+
+        <div class="grid two">
+          <label class="field">
+            <span>出发地</span>
+            <input id="origin" value="上海">
+          </label>
+          <label class="field">
+            <span>天数</span>
+            <input id="days" value="3天">
+          </label>
+          <label class="field">
+            <span>预算</span>
+            <input id="budget" value="2500元以内">
+          </label>
+          <label class="field">
+            <span>同行人</span>
+            <input id="companions" value="三个同学">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>偏好</span>
+          <input id="preferences" value="拍照、美食、低强度、朋友告别">
+        </label>
+
+        <label class="field">
+          <span>约束</span>
+          <input id="constraints" value="还要等查分和志愿填报，尽量安全省心">
+        </label>
+
+        <div class="versions" id="versions"></div>
+
+        <div class="actions">
+          <button id="generate" class="primary">生成方案</button>
+          <button id="search">查来源</button>
+        </div>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="result-head">
+          <div>
+            <p class="eyebrow">Plan</p>
+            <h2 id="resultTitle">等待生成</h2>
+          </div>
+          <span id="status" class="status">Ready</span>
+        </div>
+        <article id="answer" class="answer">
+          <p>选择一个版本，然后生成考后旅行方案。</p>
+        </article>
+        <div id="cards" class="cards"></div>
+        <div class="sources">
+          <h3>来源</h3>
+          <ul id="sources"></ul>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "高考后去哪玩助手 API",
+    "version": "0.1.0",
+    "description": "基于全球高中大考后旅行与活动调研，生成考后去处、活动、路线、安全预算清单和来源核验。"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5188",
+      "description": "本地运行的高考后去哪玩助手 App"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "检查服务和调研数据状态",
+        "responses": {
+          "200": {
+            "description": "服务状态"
+          }
+        }
+      }
+    },
+    "/api/versions": {
+      "get": {
+        "operationId": "listVersions",
+        "summary": "列出 6 个高考后旅行助手版本",
+        "responses": {
+          "200": {
+            "description": "版本列表"
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "operationId": "searchTravelSources",
+        "summary": "按关键词返回调研来源和实时搜索入口",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "关键词，如 高考后毕业旅行、Schoolies、卒业旅行、Senior Week"
+          },
+          {
+            "name": "keywords",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "兼容字段"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "来源列表和实时搜索链接"
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "operationId": "chatWithGaokaoTravelAssistant",
+        "summary": "生成高考后旅行和活动方案",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "message": { "type": "string", "description": "用户问题" },
+                  "version": {
+                    "type": "string",
+                    "enum": ["ultimate", "relax", "friends", "family", "city", "safety"],
+                    "description": "方法版本"
+                  },
+                  "origin": { "type": "string", "description": "出发地" },
+                  "days": { "type": "string", "description": "可出行天数或日期" },
+                  "budget": { "type": "string", "description": "预算范围" },
+                  "companions": { "type": "string", "description": "同行人" },
+                  "preferences": { "type": "string", "description": "偏好" },
+                  "constraints": { "type": "string", "description": "约束" },
+                  "autoSearch": { "type": "boolean", "description": "是否附带来源搜索结果" }
+                },
+                "required": ["message"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "旅行方案、匹配地区卡片和来源"
+          }
+        }
+      }
+    }
+  }
+}

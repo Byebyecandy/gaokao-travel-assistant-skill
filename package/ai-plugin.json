@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "高考后去哪玩助手",
+  "name_for_model": "gaokao_travel_assistant",
+  "description_for_human": "基于全球高中大考后旅行与活动调研，生成高考后旅行灵感、路线、安全预算清单和来源核验。",
+  "description_for_model": "Use this plugin to generate post-Gaokao and post-high-school-exam travel/activity ideas, itineraries, safety checklists, budget structures, and source verification. Always remind users to verify current prices, visas, age rules, lodging policies, weather, and event dates.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "http://localhost:5188/openapi.json"
+  },
+  "logo_url": "http://localhost:5188/logo.svg",
+  "contact_email": "hello@example.com",
+  "legal_info_url": "http://localhost:5188/legal"
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="高考后去哪玩助手">
+  <rect width="256" height="256" rx="48" fill="#fffaf0"/>
+  <path d="M49 169c21-44 51-68 90-72 29-3 52 6 68 27-23-8-46-8-70 0-35 12-64 27-88 45Z" fill="#1f7a64"/>
+  <circle cx="183" cy="76" r="25" fill="#e7b84d"/>
+  <path d="M55 184c36-22 75-33 117-33 16 0 28 2 37 5-22 26-50 39-85 39-25 0-48-4-69-11Z" fill="#276a8f"/>
+  <path d="M83 86h45v17H83v25H64V55h78v17H83v14Z" fill="#d9654f"/>
+</svg>
